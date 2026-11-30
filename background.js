@@ -10,7 +10,11 @@
   const LINK_DISTANCE = 105;    // longest connection between two stars
   const STAR_DENSITY = 4200;    // smaller number = more stars
 
-  let w, h, stars = [], waves = [];
+  // EDIT: neurons that activate near the cursor
+  const LAYERS = [5, 8, 10, 10, 8, 4];  // neurons in each layer
+  const ACTIVATION_RADIUS = 200;        // how close the cursor must be, in pixels
+
+  let w, h, stars = [], waves = [], net = [], edges = [];
   const mouse = { x: 0, y: 0, on: false, strength: 0 };
 
   function resize() {
@@ -30,7 +34,59 @@
       phase: Math.random() * Math.PI * 2,
       color: ['255,255,255', '170,200,255', '255,220,180'][Math.floor(Math.random() * 3)]
     }));
+    buildNetwork();
     if (still) draw(0);
+  }
+
+  function buildNetwork() {
+    net = LAYERS.map((n, l) => Array.from({ length: n }, (_, i) => ({
+      x: w * (.04 + .92 * l / (LAYERS.length - 1)) + (Math.random() - .5) * w * .05,
+      y: h * (.06 + .88 * (i + .5) / n) + (Math.random() - .5) * h * .05,
+      glow: 0
+    })));
+    edges = [];
+    for (let l = 0; l < net.length - 1; l++)
+      for (const a of net[l])
+        for (const b of net[l + 1])
+          if (Math.random() < .3) edges.push({ a, b, offset: Math.random() });
+  }
+
+  function drawNeurons(t) {
+    const nodes = net.flat();
+    for (const n of nodes) {
+      const target = mouse.on ? Math.max(0, 1 - Math.hypot(n.x - mouse.x, n.y - mouse.y) / ACTIVATION_RADIUS) : 0;
+      n.glow += (target - n.glow) * .1;  // fade in and out smoothly
+    }
+    // Connections, with signals firing from activated neurons
+    for (const e of edges) {
+      const g = Math.max(e.a.glow, e.b.glow);
+      ctx.strokeStyle = g > .05 ? `rgba(110,231,255,${.07 + g * .5})` : 'rgba(140,150,230,.07)';
+      ctx.lineWidth = .6 + g;
+      ctx.beginPath();
+      ctx.moveTo(e.a.x, e.a.y);
+      ctx.lineTo(e.b.x, e.b.y);
+      ctx.stroke();
+      if (g > .15) {
+        const p = (t * .0008 + e.offset) % 1;
+        ctx.fillStyle = `rgba(190,170,255,${Math.min(1, g * 1.5)})`;
+        ctx.beginPath();
+        ctx.arc(e.a.x + (e.b.x - e.a.x) * p, e.a.y + (e.b.y - e.a.y) * p, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    for (const n of nodes) {
+      ctx.fillStyle = `rgba(110,231,255,${n.glow * .3})`;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, 5 + n.glow * 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#080c1f';
+      ctx.strokeStyle = n.glow > .1 ? `rgba(110,231,255,${.4 + n.glow * .6})` : 'rgba(150,160,240,.32)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
   }
 
   // Apparent position of a star behind a point lens:
@@ -64,6 +120,7 @@
     ctx.clearRect(0, 0, w, h);
     mouse.strength += ((mouse.on ? 1 : 0) - mouse.strength) * .06;
     const near = [];
+    drawNeurons(t);
 
     for (const s of stars) {
       if (!still) {
