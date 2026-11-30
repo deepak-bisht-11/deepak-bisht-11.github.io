@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: browser tab title and search description -->
+  <title>Deepak Bisht | ML Astrophysicist</title>
+  <meta name="description" content="Machine learning astrophysicist from India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main class="hero">
+    <!-- LEFT: introduction -->
+    <section class="intro">
+      <p class="eyebrow">Hello, I am</p>
+      <h1>Deepak Bisht</h1> <!-- EDIT -->
+      <h2>Machine Learning Astrophysicist from India</h2> <!-- EDIT -->
+
+      <!-- EDIT: about you -->
+      <p class="about">
+        Write a short introduction here. For example: what you study,
+        which questions about the universe interest you, and how you use
+        machine learning to explore them.
+      </p>
+
+      <!-- EDIT: replace the three links below with your own -->
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/YOUR-USERNAME" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M4 9h3.600v11H4zM5.800 3.500a2.100 2.100 0 1 1 0 4.200 2.100 2.100 0 0 1 0-4.200zM10 9h3.400v1.600c.6-1 1.900-1.900 3.600-1.900 2.700 0 3.500 1.700 3.500 4.500V20h-3.600v-6c0-1.400-.3-2.4-1.700-2.4-1.600 0-1.6 1.300-1.6 2.600V20H10z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/YOUR-USERNAME" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>
+        </a>
+        <a href="mailto:your.email@example.com" aria-label="Email" title="Email">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.500 7 8.500 6 8.500-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- RIGHT: photo with four branches -->
+    <section class="orbit" aria-label="Explore">
+      <svg class="branches" viewBox="0 0 100 100" aria-hidden="true">
+        <g data-branch="work"><line x1="50" y1="50" x2="14" y2="14"/><line class="pulse" x1="50" y1="50" x2="14" y2="14"/></g>
+        <g data-branch="education"><line x1="50" y1="50" x2="86" y2="14"/><line class="pulse" x1="50" y1="50" x2="86" y2="14"/></g>
+        <g data-branch="hobbies"><line x1="50" y1="50" x2="14" y2="86"/><line class="pulse" x1="50" y1="50" x2="14" y2="86"/></g>
+        <g data-branch="contact"><line x1="50" y1="50" x2="86" y2="86"/><line class="pulse" x1="50" y1="50" x2="86" y2="86"/></g>
+      </svg>
+
+      <div class="photo">
+        <span>Add your photo<br><small>profile.jpg</small></span>
+        <!-- EDIT: put profile.jpg in the same folder as this file -->
+        <img src="profile.jpg" alt="Portrait of Deepak Bisht" onerror="this.remove()">
+      </div>
+
+      <a class="node n-work" data-target="work" href="work.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="3.500" transform="rotate(-25 12 12)"/></svg>Work</a>
+      <a class="node n-education" data-target="education" href="education.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.500V16c3 3 9 3 12 0v-4.500M22 9v6"/></svg>Education</a>
+      <a class="node n-hobbies" data-target="hobbies" href="hobbies.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 15 3 8.800C3 4 9.500 3 12 7c2.500-4 9-3 9 1.800C21 15 12 20 12 20z"/></svg>Hobbies</a>
+      <a class="node n-contact" data-target="contact" href="contact.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.500l7 3.500 3.500 7zM10 14 21 3"/></svg>Contact</a>
+    </section>
+  </main>
+
+  <p class="hint">Move to bend starlight · Click to send a gravitational wave</p>
+
+  <script src="background.js"></script>
+  <script>
+    // Light up a branch when its circle is hovered or focused
+    document.querySelectorAll('.node').forEach(node => {
+      const branch = document.querySelector(`[data-branch="${node.dataset.target}"]`);
+      const set = on => branch.classList.toggle('active', on);
+      ['pointerenter', 'focus'].forEach(e => node.addEventListener(e, () => set(true)));
+      ['pointerleave', 'blur'].forEach(e => node.addEventListener(e, () => set(false)));
+    });
+  </script>
+</body>
+</html>
